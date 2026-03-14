@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>教育部学籍在线验证报告</title>
+    <style>
+        /* 基础重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", STHeiti, "Microsoft Yahei", Tahoma, Simsun, sans-serif;
+            background-color: #f2f2f2;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        /* 核心容器：实现PC居中自适应和手机全屏 */
+        .app-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 顶部导航条 */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background-color: #fff;
+            color: #333;
+        }
+        
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* 学信网 Header */
+        .chsi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            background-color: #fff;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            height: 24px;
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            letter-spacing: 1px;
+        }
+
+        .header-subtitle {
+            font-size: 15px;
+            color: #666;
+            margin-left: 12px;
+            padding-left: 12px;
+            border-left: 1px solid #ddd;
+        }
+
+        .action-icons {
+            display: flex;
+            gap: 16px;
+        }
+
+        /* 语种切换与下载行 */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background-color: #fff;
+        }
+
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .lang-switch span {
+            margin-right: 12px;
+        }
+
+        .lang-btn {
+            border: none;
+            background: none;
+            padding: 4px 12px;
+            font-size: 14px;
+            color: #999;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 4px;
+        }
+
+        .lang-btn.active {
+            background-color: #e5f5f4;
+            color: #00a699;
+            font-weight: 500;
+        }
+
+        .download-btn {
+            color: #999;
+            cursor: pointer;
+        }
+
+        /* 主体内容区 */
+        .main-content {
+            flex: 1;
+            padding: 10px 20px 40px;
+            background-color: #fff;
+        }
+
+        .report-title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 10px;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* 照片区 */
+        .photo-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 35px;
+        }
+
+        .photo-img {
+            width: 105px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 4px;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 14px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* 信息列表 */
+        .info-list {
+            display: grid;
+            grid-template-columns: 105px 1fr;
+            row-gap: 22px;
+            font-size: 16px;
+        }
+
+        .info-label {
+            color: #888;
+            text-align: right;
+            padding-right: 20px;
+            white-space: nowrap;
+        }
+
+        .info-value {
+            color: #222;
+            word-break: break-word; /* 允许长文本换行 */
+        }
+
+        .info-value:empty::before {
+            content: "\200b";
+        }
+
+        /* 底部版权 */
+        .footer {
+            background-color: #333333;
+            color: #999999;
+            text-align: center;
+            padding: 20px 15px 25px;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-top: auto;
+        }
+
+        .footer p {
+            margin: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    
+    <!-- 顶部模拟返回/关闭 -->
+    <div class="top-nav">
+        <div class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 22px; height: 22px;"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </div>
+        <div class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 24px; height: 24px;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </div>
+    </div>
+
+    <!-- 学信网 Header -->
+    <header class="chsi-header">
+        <div class="logo-group">
+            <!-- 学信网Logo SVG绘制 -->
+            <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20,80 C40,90 80,80 85,50 C88,30 75,20 65,25 C50,32 50,55 60,65 C70,75 80,60 80,50 C80,20 40,10 15,35 C0,50 5,75 20,80 Z" fill="#D32F2F" />
+                <path d="M40,50 C50,45 60,55 55,65 C50,75 35,70 35,60 C35,55 37,52 40,50 Z" fill="#fff" />
+            </svg>
+            <span class="header-title">学信网</span>
+            <span class="header-subtitle">在线验证</span>
+        </div>
+        <div class="action-icons">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 22px; height: 22px;"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </div>
+    </header>
+
+    <!-- 语种与下载 -->
+    <div class="toolbar">
+        <div class="lang-switch">
+            <span>报告语种</span>
+            <button class="lang-btn active">中文</button>
+            <button class="lang-btn">英文</button>
+        </div>
+        <div class="download-btn">
+            <!-- 下载图标 SVG -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        </div>
+    </div>
+
+    <!-- 报告主要内容 -->
+    <main class="main-content">
+        <h1 class="report-title">教育部学籍在线验证报告</h1>
+
+        <!-- 照片 -->
+        <div class="photo-wrapper">
+            <!-- 已经修改为 img 标签，请确保该文件旁边有一张名为 photo.jpg 的图片 -->
+            <img src="./photo.jpg" class="photo-img" alt="学生照片" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <!-- 容错处理：如果没找到图片，显示占位文字 -->
+            <div class="photo-img" style="display: none;">照片位置</div>
+        </div>
+
+        <!-- 数据列表 (已根据最新要求更新) -->
+        <div class="info-list">
+            <div class="info-label">姓名</div>
+            <div class="info-value">李嘉昊</div>
+
+            <div class="info-label">性别</div>
+            <div class="info-value">男</div>
+
+            <div class="info-label">出生日期</div>
+            <div class="info-value">2001年11月23日</div>
+
+            <div class="info-label">民族</div>
+            <div class="info-value">汉族</div>
+
+            <div class="info-label">学校名称</div>
+            <div class="info-value">北京师范大学</div>
+
+            <div class="info-label">层次</div>
+            <div class="info-value">硕士研究生</div>
+
+            <div class="info-label">专业</div>
+            <div class="info-value">应用心理硕士（心理测量与人力资源管理方向）</div>
+
+            <div class="info-label">学制</div>
+            <div class="info-value">3 年</div>
+
+            <div class="info-label">学历类别</div>
+            <div class="info-value">普通高等教育</div>
+
+            <div class="info-label">学习形式</div>
+            <div class="info-value">全日制</div>
+
+            <div class="info-label">分院</div>
+            <div class="info-value">北京师范大学心理学部</div> 
+
+            <div class="info-label">系所</div>
+            <div class="info-value">心理学部</div> 
+
+            <div class="info-label">入学日期</div>
+            <div class="info-value">2023年09月01日</div> <!-- 根据预计毕业推算的合理入学时间 -->
+
+            <div class="info-label">学籍状态</div>
+            <div class="info-value">在籍（注册学籍）</div>
+
+            <!-- 根据在校生状态，修改为预计毕业日期 -->
+            <div class="info-label">预计毕业日期</div>
+            <div class="info-value">2026年3月31日</div>
+
+            <div class="info-label">在线验证码</div>
+            <div class="info-value">AMUZB5D72E76792W</div>
+
+            <div class="info-label">更新日期</div>
+            <div class="info-value">2026年03月13日</div>
+        </div>
+    </main>
+
+    <!-- 底部黑边版权区 -->
+    <footer class="footer">
+        <p>主办单位：教育部学生服务与素质发展中心</p>
+        <p>Copyright &copy; 2003-2026 学信网 All Rights Reserved</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
